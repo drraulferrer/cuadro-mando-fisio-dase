@@ -11,73 +11,88 @@
   "operativoCols": [
     {
       "clave": "PctAtendida",
-      "etiqueta": "% atendida",
+      "etiqueta": "Población atendida",
+      "unidad": "%",
       "direccion": "mayor_mejor",
-      "metaNum": null,
-      "tipo": "relativo"
+      "tipo": "meta",
+      "codigo": "P2-04"
     },
     {
       "clave": "DemoraVI",
-      "etiqueta": "Demora VI (d)",
+      "etiqueta": "Demora de valoración",
+      "unidad": "días",
       "direccion": "menor_mejor",
-      "metaNum": 35.0,
-      "tipo": "meta"
+      "tipo": "meta",
+      "codigo": "P1-01"
     },
     {
       "clave": "DemoraTto",
-      "etiqueta": "Demora tto (d)",
+      "etiqueta": "Demora de tratamiento",
+      "unidad": "días",
       "direccion": "menor_mejor",
-      "metaNum": 7.0,
-      "tipo": "meta"
+      "tipo": "meta",
+      "codigo": "P1-02"
     },
     {
       "clave": "PresionMes",
-      "etiqueta": "Presión/mes",
+      "etiqueta": "Presión asistencial",
+      "unidad": "actos/jornada",
       "direccion": "menor_mejor",
-      "metaNum": null,
-      "tipo": "relativo"
+      "tipo": "equilibrio",
+      "codigo": null
     },
     {
       "clave": "ObjAltaPct",
-      "etiqueta": "% obj. alta",
+      "etiqueta": "Objetivos al alta",
+      "unidad": "%",
       "direccion": "mayor_mejor",
-      "metaNum": 80.0,
-      "tipo": "meta"
+      "tipo": "meta",
+      "codigo": "P2-01"
     },
     {
       "clave": "DolorBajaPct",
-      "etiqueta": "% dolor alta",
+      "etiqueta": "Mejora del dolor",
+      "unidad": "%",
       "direccion": "mayor_mejor",
-      "metaNum": 90.0,
-      "tipo": "meta"
+      "tipo": "meta",
+      "codigo": "P2-02"
     },
     {
       "clave": "CarteraPct",
-      "etiqueta": "% cartera",
+      "etiqueta": "Cartera",
+      "unidad": "%",
       "direccion": "mayor_mejor",
-      "metaNum": 74.5,
-      "tipo": "meta"
+      "tipo": "meta",
+      "codigo": "P2-03"
     },
     {
       "clave": "PendientesVI",
-      "etiqueta": "Pendientes VI",
+      "etiqueta": "Pendientes de valoración por fisioterapeuta",
+      "unidad": "",
       "direccion": "menor_mejor",
-      "metaNum": null,
-      "tipo": "relativo"
+      "tipo": "relativo",
+      "codigo": null,
+      "porFisio": true
     },
     {
       "clave": "SesionesIndiv",
-      "etiqueta": "Sesiones indiv.",
+      "etiqueta": "Sesiones al mes por fisioterapeuta",
+      "unidad": "",
       "direccion": "mayor_mejor",
-      "metaNum": null,
-      "tipo": "relativo"
+      "tipo": "relativo",
+      "codigo": null,
+      "porFisio": true,
+      "acumulado": true
     },
     {
       "clave": "ConsultasVI",
-      "etiqueta": "Consultas VI",
+      "etiqueta": "Valoraciones al mes por fisioterapeuta",
+      "unidad": "",
       "direccion": "mayor_mejor",
-      "metaNum": null,
-      "tipo": "relativo"
+      "tipo": "relativo",
+      "codigo": null,
+      "porFisio": true,
+      "acumulado": true
     }
   ],
   "unidades": [
@@ -359,6 +374,8 @@
       "Meta": "≤ 35 días en 18 meses",
       "Direccion": "menor_mejor",
       "MetaNum": 35.0,
+      "UmbralVerde": 35.0,
+      "UmbralAmbar": 45.0,
       "EstadoManual": null,
       "Periodo": "Dic-2025"
     },
@@ -372,6 +389,8 @@
       "Meta": "≤ 7 días en 18 meses",
       "Direccion": "menor_mejor",
       "MetaNum": 7.0,
+      "UmbralVerde": 7.0,
+      "UmbralAmbar": 10.0,
       "EstadoManual": null,
       "Periodo": "Dic-2025"
     },
@@ -380,11 +399,13 @@
       "Indicador": "Presión asistencial y frecuentación",
       "Objetivo": "P1",
       "Valor": 13.4,
-      "Unidad": "ratio",
+      "Unidad": "actos/jornada",
       "PuntoPartida": 13.4,
       "Meta": "Reducir la dispersión entre unidades",
       "Direccion": "menor_mejor",
       "MetaNum": null,
+      "UmbralVerde": null,
+      "UmbralAmbar": null,
       "EstadoManual": "ambar",
       "Periodo": "Dic-2025"
     },
@@ -393,11 +414,13 @@
       "Indicador": "Actividad grupal (Educación para la Salud)",
       "Objetivo": "P1",
       "Valor": 0.0,
-      "Unidad": "% unid.",
+      "Unidad": "% de unidades",
       "PuntoPartida": 0.0,
-      "Meta": "≥ 50% de unidades en 12 meses",
+      "Meta": "≥ 50 % de unidades en 12 meses",
       "Direccion": "mayor_mejor",
       "MetaNum": 50.0,
+      "UmbralVerde": 50.0,
+      "UmbralAmbar": 1.0,
       "EstadoManual": null,
       "Periodo": "Dic-2025"
     },
@@ -408,9 +431,11 @@
       "Valor": 79.16,
       "Unidad": "%",
       "PuntoPartida": 79.16,
-      "Meta": "≥ 80% en todas las unidades",
+      "Meta": "≥ 80 % en todas las unidades",
       "Direccion": "mayor_mejor",
       "MetaNum": 80.0,
+      "UmbralVerde": 85.0,
+      "UmbralAmbar": 80.0,
       "EstadoManual": null,
       "Periodo": "Dic-2025"
     },
@@ -421,9 +446,11 @@
       "Valor": 94.0,
       "Unidad": "%",
       "PuntoPartida": 94.0,
-      "Meta": "≥ 90% en todas las unidades",
+      "Meta": "≥ 90 % en todas las unidades",
       "Direccion": "mayor_mejor",
       "MetaNum": 90.0,
+      "UmbralVerde": 94.0,
+      "UmbralAmbar": 90.0,
       "EstadoManual": null,
       "Periodo": "Dic-2025"
     },
@@ -434,9 +461,11 @@
       "Valor": 70.17,
       "Unidad": "%",
       "PuntoPartida": 70.17,
-      "Meta": "Todas las unidades > 74,5%",
+      "Meta": "Todas las unidades > 74,5 %",
       "Direccion": "mayor_mejor",
       "MetaNum": 74.5,
+      "UmbralVerde": 85.0,
+      "UmbralAmbar": 74.5,
       "EstadoManual": null,
       "Periodo": "Dic-2025"
     },
@@ -450,7 +479,9 @@
       "Meta": "Estable o al alza",
       "Direccion": "mayor_mejor",
       "MetaNum": null,
-      "EstadoManual": "verde",
+      "UmbralVerde": 2.8,
+      "UmbralAmbar": 2.0,
+      "EstadoManual": null,
       "Periodo": "Dic-2025"
     },
     {
@@ -458,11 +489,13 @@
       "Indicador": "Satisfacción durante la lista de espera",
       "Objetivo": "P3",
       "Valor": null,
-      "Unidad": "%",
+      "Unidad": "puntos (0-10)",
       "PuntoPartida": null,
       "Meta": "Medida y al alza tras el triaje",
       "Direccion": "mayor_mejor",
       "MetaNum": null,
+      "UmbralVerde": null,
+      "UmbralAmbar": null,
       "EstadoManual": "rojo",
       "Periodo": "Dic-2025"
     },
@@ -473,9 +506,11 @@
       "Valor": 0.0,
       "Unidad": "%",
       "PuntoPartida": 0.0,
-      "Meta": "≥ 80% de derivaciones",
+      "Meta": "≥ 80 % de derivaciones",
       "Direccion": "mayor_mejor",
       "MetaNum": 80.0,
+      "UmbralVerde": 95.0,
+      "UmbralAmbar": 80.0,
       "EstadoManual": null,
       "Periodo": "Dic-2025"
     },
@@ -486,9 +521,11 @@
       "Valor": 0.0,
       "Unidad": "%",
       "PuntoPartida": 0.0,
-      "Meta": "≥ 60% en 24 meses",
+      "Meta": "≥ 60 % en 24 meses",
       "Direccion": "mayor_mejor",
       "MetaNum": 60.0,
+      "UmbralVerde": 80.0,
+      "UmbralAmbar": 60.0,
       "EstadoManual": null,
       "Periodo": "Dic-2025"
     },
@@ -497,12 +534,14 @@
       "Indicador": "Coordinación: circuitos de derivación",
       "Objetivo": "P4",
       "Valor": 0.0,
-      "Unidad": "unid.",
+      "Unidad": "unidades",
       "PuntoPartida": 0.0,
       "Meta": "Circuito normalizado en las 19 unidades",
       "Direccion": "mayor_mejor",
       "MetaNum": 19.0,
-      "EstadoManual": "rojo",
+      "UmbralVerde": 19.0,
+      "UmbralAmbar": 1.0,
+      "EstadoManual": null,
       "Periodo": "Dic-2025"
     }
   ],
@@ -541,5 +580,5 @@
       "Prioridad": "alta"
     }
   ],
-  "fuente": "Proyecto Técnico Fisioterapia DASE Sureste (Tablas 19-22, 29-30). Línea base Dic-2025."
+  "fuente": "proyecto técnico de Fisioterapia de la DASE Sureste, línea base de diciembre de 2025"
 }

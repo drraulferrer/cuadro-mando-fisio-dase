@@ -41,26 +41,26 @@ UNIDAD_COLS = ["Periodo", "Unidad", "Codigo", "Poblacion", "Fisioterapeutas",
                "PctAtendida", "DemoraVI", "DemoraTto", "PresionMes",
                "ObjAltaPct", "DolorBajaPct", "CarteraPct"]
 
-# --- Capa estratégica: CMI P1-P4 (Tablas 19-22) ---
-# Codigo, Indicador, Objetivo, Valor, Unidad, PuntoPartida, Meta(texto),
-# Direccion, MetaNum, EstadoManual(None si numérico calculable)
-CMI = [
-    ("P1-01", "Demora de valoración inicial",            "P1", 43.63, "días", 43.63, "≤ 35 días en 18 meses", "menor_mejor", 35.0, None),
-    ("P1-02", "Demora de inicio de tratamiento",         "P1",  8.05, "días",  8.05, "≤ 7 días en 18 meses",  "menor_mejor",  7.0, None),
-    ("P1-03", "Presión asistencial y frecuentación",     "P1", 13.40, "ratio",13.40, "Reducir la dispersión entre unidades", "menor_mejor", None, "ambar"),
-    ("P1-04", "Actividad grupal (Educación para la Salud)","P1", 0.0,  "% unid.",0.0, "≥ 50% de unidades en 12 meses", "mayor_mejor", 50.0, None),
-    ("P2-01", "Consecución de objetivos al alta",        "P2", 79.16, "%",   79.16, "≥ 80% en todas las unidades", "mayor_mejor", 80.0, None),
-    ("P2-02", "Mejora del dolor al alta",                "P2", 94.00, "%",   94.00, "≥ 90% en todas las unidades", "mayor_mejor", 90.0, None),
-    ("P2-03", "Cumplimiento de cartera (506/414)",       "P2", None,  "%",   None,  "Todas las unidades > 74,5%", "mayor_mejor", 74.5, None),
-    ("P2-04", "Población atendida",                      "P2",  2.82, "%",    2.82, "Estable o al alza",     "mayor_mejor", None, "verde"),
-    ("P3-01", "Satisfacción durante la lista de espera", "P3", None,  "%",   None,  "Medida y al alza tras el triaje", "mayor_mejor", None, "rojo"),
-    ("P3-02", "Triaje en la primera quincena",           "P3",  0.0,  "%",    0.0,  "≥ 80% de derivaciones",  "mayor_mejor", 80.0, None),
-    ("P4-01", "Formación en líneas estratégicas",        "P4",  0.0,  "%",    0.0,  "≥ 60% en 24 meses",      "mayor_mejor", 60.0, None),
-    ("P4-02", "Coordinación: circuitos de derivación",   "P4",  0.0,  "unid.",0.0,  "Circuito normalizado en las 19 unidades", "mayor_mejor", 19.0, "rojo"),
-]
-
+# --- Capa estratégica: CMI P1-P4 (Tablas 19-22 y fichas de indicador del proyecto técnico) ---
+# UmbralVerde / UmbralAmbar: valor desde el que el indicador pasa a verde y a ámbar. Son los de las
+# fichas; en P2-01, P2-03, P3-02 y P4-01 el verde exige más que la meta.
+# EstadoManual solo en los indicadores que no se calculan.
 CMI_COLS = ["Periodo", "Codigo", "Indicador", "Objetivo", "Valor", "Unidad",
-            "PuntoPartida", "Meta", "Direccion", "MetaNum", "EstadoManual"]
+            "PuntoPartida", "Meta", "Direccion", "MetaNum", "UmbralVerde", "UmbralAmbar", "EstadoManual"]
+CMI = [
+    ("P1-01", "Demora de valoración inicial",             "P1", 43.63, "días", 43.63, "≤ 35 días en 18 meses", "menor_mejor", 35.0, 35.0, 45.0, None),
+    ("P1-02", "Demora de inicio de tratamiento",          "P1",  8.05, "días",  8.05, "≤ 7 días en 18 meses",  "menor_mejor",  7.0,  7.0, 10.0, None),
+    ("P1-03", "Presión asistencial y frecuentación",      "P1", 13.40, "actos/jornada", 13.40, "Reducir la dispersión entre unidades", "menor_mejor", None, None, None, "ambar"),
+    ("P1-04", "Actividad grupal (Educación para la Salud)", "P1", 0.0, "% de unidades", 0.0, "≥ 50 % de unidades en 12 meses", "mayor_mejor", 50.0, 50.0, 1.0, None),
+    ("P2-01", "Consecución de objetivos al alta",         "P2", 79.16, "%",   79.16, "≥ 80 % en todas las unidades", "mayor_mejor", 80.0, 85.0, 80.0, None),
+    ("P2-02", "Mejora del dolor al alta",                 "P2", 94.00, "%",   94.00, "≥ 90 % en todas las unidades", "mayor_mejor", 90.0, 94.0, 90.0, None),
+    ("P2-03", "Cumplimiento de cartera (506/414)",        "P2", None,  "%",   None,  "Todas las unidades > 74,5 %", "mayor_mejor", 74.5, 85.0, 74.5, None),
+    ("P2-04", "Población atendida",                       "P2",  2.82, "%",    2.82, "Estable o al alza",     "mayor_mejor", None, 2.8, 2.0, None),
+    ("P3-01", "Satisfacción durante la lista de espera",  "P3", None,  "puntos (0-10)", None, "Medida y al alza tras el triaje", "mayor_mejor", None, None, None, "rojo"),
+    ("P3-02", "Triaje en la primera quincena",            "P3",  0.0,  "%",    0.0,  "≥ 80 % de derivaciones", "mayor_mejor", 80.0, 95.0, 80.0, None),
+    ("P4-01", "Formación en líneas estratégicas",         "P4",  0.0,  "%",    0.0,  "≥ 60 % en 24 meses",     "mayor_mejor", 60.0, 80.0, 60.0, None),
+    ("P4-02", "Coordinación: circuitos de derivación",    "P4",  0.0,  "unidades", 0.0, "Circuito normalizado en las 19 unidades", "mayor_mejor", 19.0, 19.0, 1.0, None),
+]
 
 # --- OKR a medida por unidad (opcional; complementa las prioridades automáticas) ---
 OKR_UNI_COLS = ["Periodo", "Unidad", "Codigo", "Objetivo", "KR", "Valor", "Meta", "Direccion", "Prioridad"]
@@ -78,21 +78,22 @@ OBJETIVOS = {
     "P4": "Formación y coordinación",
 }
 
-# Configuración de los indicadores operativos para el semáforo por celda.
-# clave -> (etiqueta, unidad, direccion, metaNum|null, tipo)
-# tipo: "meta" (semáforo contra metaNum) o "relativo" (color por desviación de la media)
+# Columnas por unidad. La meta y los umbrales NO se repiten aquí: se toman del indicador del CMI
+# que indica "codigo", de modo que cambiar la plantilla cambia todas las vistas.
+# tipo: "meta" (umbrales del CMI), "equilibrio" (cerca de la media, por arriba o por abajo)
+#       o "relativo" (mejor o peor que la media).
+# porFisio / acumulado: totales del informe PDF que se reparten por fisioterapeuta y por mes.
 OPERATIVO_COLS = [
-    ("PctAtendida",  "% atendida",      "mayor_mejor", None, "relativo"),
-    ("DemoraVI",     "Demora VI (d)",   "menor_mejor", 35.0, "meta"),
-    ("DemoraTto",    "Demora tto (d)",  "menor_mejor",  7.0, "meta"),
-    ("PresionMes",   "Presión/mes",     "menor_mejor", None, "relativo"),
-    ("ObjAltaPct",   "% obj. alta",     "mayor_mejor", 80.0, "meta"),
-    ("DolorBajaPct", "% dolor alta",    "mayor_mejor", 90.0, "meta"),
-    ("CarteraPct",   "% cartera",       "mayor_mejor", 74.5, "meta"),
-    # Actividad (origen: PDF "Informe Unidades de Atención Específica")
-    ("PendientesVI", "Pendientes VI",   "menor_mejor", None, "relativo"),
-    ("SesionesIndiv","Sesiones indiv.", "mayor_mejor", None, "relativo"),
-    ("ConsultasVI",  "Consultas VI",    "mayor_mejor", None, "relativo"),
+    {"clave": "PctAtendida",   "etiqueta": "Población atendida", "unidad": "%", "direccion": "mayor_mejor", "tipo": "meta", "codigo": "P2-04"},
+    {"clave": "DemoraVI",      "etiqueta": "Demora de valoración", "unidad": "días", "direccion": "menor_mejor", "tipo": "meta", "codigo": "P1-01"},
+    {"clave": "DemoraTto",     "etiqueta": "Demora de tratamiento", "unidad": "días", "direccion": "menor_mejor", "tipo": "meta", "codigo": "P1-02"},
+    {"clave": "PresionMes",    "etiqueta": "Presión asistencial", "unidad": "actos/jornada", "direccion": "menor_mejor", "tipo": "equilibrio", "codigo": None},
+    {"clave": "ObjAltaPct",    "etiqueta": "Objetivos al alta", "unidad": "%", "direccion": "mayor_mejor", "tipo": "meta", "codigo": "P2-01"},
+    {"clave": "DolorBajaPct",  "etiqueta": "Mejora del dolor", "unidad": "%", "direccion": "mayor_mejor", "tipo": "meta", "codigo": "P2-02"},
+    {"clave": "CarteraPct",    "etiqueta": "Cartera", "unidad": "%", "direccion": "mayor_mejor", "tipo": "meta", "codigo": "P2-03"},
+    {"clave": "PendientesVI",  "etiqueta": "Pendientes de valoración por fisioterapeuta", "unidad": "", "direccion": "menor_mejor", "tipo": "relativo", "codigo": None, "porFisio": True},
+    {"clave": "SesionesIndiv", "etiqueta": "Sesiones al mes por fisioterapeuta", "unidad": "", "direccion": "mayor_mejor", "tipo": "relativo", "codigo": None, "porFisio": True, "acumulado": True},
+    {"clave": "ConsultasVI",   "etiqueta": "Valoraciones al mes por fisioterapeuta", "unidad": "", "direccion": "mayor_mejor", "tipo": "relativo", "codigo": None, "porFisio": True, "acumulado": True},
 ]
 
 
@@ -118,14 +119,11 @@ def build_data():
     return {
         "periodos": [PERIODO_BASE],
         "objetivos": OBJETIVOS,
-        "operativoCols": [
-            {"clave": c[0], "etiqueta": c[1], "direccion": c[2],
-             "metaNum": c[3], "tipo": c[4]} for c in OPERATIVO_COLS
-        ],
+        "operativoCols": OPERATIVO_COLS,
         "unidades": unidades,
         "cmi": cmi,
         "okrUnidades": [dict(zip(OKR_UNI_COLS, r)) for r in OKR_UNIDADES],
-        "fuente": "Proyecto Técnico Fisioterapia DASE Sureste (Tablas 19-22, 29-30). Línea base Dic-2025.",
+        "fuente": "proyecto técnico de Fisioterapia de la DASE Sureste, línea base de diciembre de 2025",
     }
 
 
@@ -191,24 +189,26 @@ def write_xlsx_template(path):
     # hoja de instrucciones
     ws3 = wb.create_sheet("LÉEME")
     instr = [
-        ["Plantilla del Cuadro de Mando — Fisioterapia AP DASE Sureste"],
+        ["Plantilla del cuadro de mando de Fisioterapia, DASE Sureste"],
         [""],
         ["Cómo usarla:"],
-        ["1. Para añadir un periodo nuevo, copia las filas y cambia la columna 'Periodo' (p. ej. Mar-2026)."],
+        ["1. Para añadir un periodo nuevo, copia las filas y cambia la columna 'Periodo' (p. ej. Mar-2026). Si Excel la convierte en fecha, se lee igual."],
         ["2. No cambies los nombres de las hojas (Unidades, CMI) ni las cabeceras de columnas."],
         ["3. Usa punto o coma decimal indistintamente. Deja la celda vacía si no hay dato (no pongas 0)."],
         ["4. Guarda el archivo y cárgalo en el cuadro de mando (botón 'Cargar datos' o arrastrar y soltar)."],
         [""],
-        ["Hoja Unidades — una fila por unidad y periodo:"],
+        ["Hoja Unidades: una fila por unidad y periodo:"],
         [", ".join(UNIDAD_COLS)],
         [""],
-        ["Hoja CMI — una fila por indicador estratégico y periodo:"],
+        ["Hoja CMI: una fila por indicador estratégico y periodo:"],
         [", ".join(CMI_COLS)],
         ["Direccion: 'menor_mejor' (p. ej. demoras) o 'mayor_mejor' (p. ej. % al alta)."],
-        ["MetaNum: meta numérica para el semáforo (vacío si la meta es cualitativa)."],
-        ["EstadoManual: verde/ambar/rojo para indicadores cualitativos (vacío si se calcula solo)."],
+        ["MetaNum: meta numérica (vacío si la meta es cualitativa)."],
+        ["UmbralVerde y UmbralAmbar: valor desde el que el indicador pasa a verde y a ámbar (fichas del proyecto técnico)."],
+        ["Si cambias MetaNum, cambia también los umbrales. Si los dejas como estaban, se calculan a partir de la meta nueva."],
+        ["EstadoManual: verde, ambar o rojo. Solo se usa cuando el indicador no se puede calcular."],
         [""],
-        ["Hoja OKR_Unidades (opcional) — OKR a medida por unidad. Complementa las prioridades automáticas."],
+        ["Hoja OKR_Unidades (opcional): OKR a medida por unidad. Complementa las prioridades automáticas."],
         [", ".join(OKR_UNI_COLS)],
         ["Una fila por Key Result. Agrupa varios KR bajo el mismo 'Objetivo' y 'Unidad' (o 'Codigo')."],
         ["Prioridad: alta/media (opcional). Si dejas esta hoja vacía, el cuadro calcula las prioridades solo."],
@@ -221,6 +221,9 @@ def write_xlsx_template(path):
             cell.fill = hdr_fill
             cell.font = hdr_font
         sheet.freeze_panes = "A2"
+        # Periodo como texto para que Excel no convierta "Mar-2026" en una fecha
+        for fila in range(2, 501):
+            sheet.cell(row=fila, column=1).number_format = "@"
         for col in sheet.columns:
             width = max((len(str(c.value)) for c in col if c.value is not None), default=10)
             sheet.column_dimensions[col[0].column_letter].width = min(width + 2, 28)

@@ -1,4 +1,4 @@
-# Cuadro de Mando · Fisioterapia AP — DASE Sureste
+# Cuadro de mando de Fisioterapia AP, DASE Sureste
 
 Cuadro de mando (dashboard) en **un único fichero HTML autocontenido** para el proyecto técnico
 de Fisioterapia de Atención Primaria de la DASE Sureste. Lee una plantilla estándar (Excel/CSV),
@@ -23,8 +23,8 @@ Spec: [`../specs/cuadro-mando-fisio-dase.md`](../specs/cuadro-mando-fisio-dase.m
 1. **Verlo:** abre `cuadro-mando-fisio-dase.html` (doble clic) o súbelo a cualquier servidor estático.
    Ya viene con los datos reales **Dic-2025** precargados.
 2. **Actualizar datos (plantilla):** edita la plantilla, añade un periodo nuevo cambiando la columna
-   `Periodo` (p. ej. `Mar-2026`), guárdala y cárgala con **«Cargar datos»** o arrastrándola.
-3. **Cargar un PDF de actividad:** arrastra el informe **«Unidades de Atención Específica»** en
+   `Periodo` (p. ej. `Mar-2026`), guárdala y cárgala desde Configuración o arrastrándola.
+3. **Cargar un PDF de actividad:** arrastra el informe **"Unidades de Atención Específica"** en
    `.pdf` (el que sale del sistema, por centro). El dashboard lo lee en el navegador, detecta el
    periodo (`AÑO` + `ACUMULADO mes`) y añade por unidad: **pendientes de valoración inicial**,
    **sesiones individuales** y **consultas de VI realizadas**.
@@ -38,34 +38,23 @@ Spec: [`../specs/cuadro-mando-fisio-dase.md`](../specs/cuadro-mando-fisio-dase.m
 > Todo el procesamiento ocurre en el navegador. No se envía ningún dato a ningún servidor.
 > El cuadro de mando sólo maneja indicadores agregados; nunca datos de pacientes.
 
-## OKR por unidad (prioridades)
+## Vistas
 
-La pestaña **«OKR por unidad»** establece prioridades de mejora para cada centro:
-
-- **Prioridades automáticas**: por cada unidad, el cuadro calcula la brecha de cada indicador a
-  su meta (o a la media DASE) y destaca las 2-3 mayores (críticos primero) como prioridades.
-- **Resultados clave por área** (Accesibilidad, Efectividad, Cartera, Actividad) con % de cumplimiento.
-- **OKR a medida** (opcional, *híbrido*): si cargas una hoja/CSV **OKR_Unidades** con
-  `Periodo, Unidad/Codigo, Objetivo, KR, Valor, Meta, Direccion, Prioridad`, esos OKR definidos
-  a mano se muestran junto a las prioridades automáticas. Plantilla en `plantillas/`.
-- **Matriz comparativa** unidades × áreas (cumplimiento medio + nº de prioridades) para ver de un
-  vistazo dónde actuar; pulsa una unidad para ver su detalle.
-
-## Formas de presentar los datos (plantillas de presentación)
-
-Además del color (temas), puedes cambiar **cómo** se muestran los datos:
-
-- **Diseño CMI** (selector en la cabecera): los indicadores estratégicos como
-  **Tarjetas** (con mini-gráfico y tendencia), **Barras con meta** (bullet, se ve cuánto falta
-  para el objetivo) o **Medidores** (gauge radial frente a meta).
-- **Por unidad** (botones dentro de esa pestaña): **Tabla** ordenable o **Mapa de calor**
-  (matriz 19 unidades × indicadores, coloreada por estado).
-- **Ejecutivo** (pestaña): vista de **una página** pensada para imprimir/PDF — semáforo global,
-  críticos, CMI en barras y mapa de calor de unidades, todo junto.
+- **Resumen**: recuento de indicadores por estado, cuatro cifras principales con su meta y la referencia
+  de la Comunidad de Madrid, indicadores en alerta y estado de cada objetivo.
+- **CMI estratégico**: los 12 indicadores con valor, meta, avance desde la partida y estado. Donde la meta
+  es "en todas las unidades", dice cuántas la cumplen. El botón ⓘ abre la ficha del indicador. En
+  Configuración se puede cambiar a tarjetas, barras o medidores.
+- **Por unidad**: tabla ordenable o mapa de calor de las 19 unidades.
+- **OKR por unidad**: las tres prioridades de cada centro (primero las alertas y, dentro de ellas, la mayor
+  distancia al objetivo), sus indicadores por área y el número de alertas de todas las unidades. Admite OKR
+  escritos a mano con la hoja `OKR_Unidades`.
+- **Comparativa**: aparece con dos o más periodos. Cambio entre dos periodos y evolución.
+- **Ejecutivo**: todo en una página A4 apaisada. "Imprimir esta vista" imprime solo la pestaña abierta.
 
 ## Cambiar la estética (temas)
 
-En la cabecera hay un selector **«Tema»** con varias plantillas estéticas que se aplican al
+En Configuración hay un selector **"Tema"** con varias plantillas estéticas que se aplican al
 instante (incluidos los gráficos) y se recuerdan en el navegador:
 
 - **SaludMadrid (oficial, por defecto)** · **Verde salud** · **Corporativo sobrio** ·
@@ -82,7 +71,7 @@ Cada tema es sólo un conjunto de **variables CSS**. Para crear uno nuevo:
    y cambia los colores (`--azul`, `--acento`, `--header-grad`, y para modos oscuros también
    `--superficie`, `--texto`, `--gris-bg`…).
 2. En `build/index.src.html`, añade su `<option value="tu-tema">Tu tema</option>` al `<select id="temaSel">`.
-3. Reconstruye con `cd build && python3 assemble.py`.
+3. Reconstruye con `python3 build/assemble.py`.
 
 > Si sólo quieres retocar los colores del tema actual, edita las variables del bloque `:root`
 > en `build/styles.css` y reconstruye.
@@ -105,11 +94,11 @@ diario con pacientes en la consulta:
    directorio **CIAS → médico / centro** (Entrevías / El Pozo) se edita en la pestaña *Datos*, se
    guarda **aparte** y **se conserva aunque se borren todos los datos** (para no volver a
    identificar los CIAS ya conocidos).
-   Botón **«Resetear captura»** para vaciar las citas del día y empezar de cero (y el OCR nunca
+   Botón **"Resetear captura"** para vaciar las citas del día y empezar de cero (y el OCR nunca
    duplica a un paciente que ya esté en el día).
-2. **Asistencia con hora** — marca «Viene / No viene»; al marcar «Viene» se registra la **hora de
+2. **Asistencia con hora** — marca "Viene / No viene"; al marcar "Viene" se registra la **hora de
    llegada** automáticamente (editable). La agenda va **ordenada por hora** (con opción de orden
-   alfabético), tiene **buscador por nombre**, y una vista **«Pendientes»** que oculta a los ya
+   alfabético), tiene **buscador por nombre**, y una vista **"Pendientes"** que oculta a los ya
    marcados para ver solo lo que queda. El **nombre se corrige con el lápiz (✏️)** — errores del
    OCR — y si el nombre corregido ya existía, se **fusionan los historiales**.
 3. **Registro de la sesión** — evolución (**mejor / igual / peor**), cumplimiento de la **pauta de
@@ -148,7 +137,7 @@ diario con pacientes en la consulta:
 9. **Copia de seguridad y exportación** — exportar/importar los datos en JSON y **exportar a
    Excel (.xlsx)** con tres hojas: *Pacientes* (situación, sesiones, alta), *Sesiones*
    (asistencia, horas, evolución, pauta) y *Ejercicios* (tipo, series, repeticiones, descanso).
-   Con la casilla **«Pseudoanonimizar»** (marcada por defecto) las copias y el Excel salen con el
+   Con la casilla **"Pseudoanonimizar"** (marcada por defecto) las copias y el Excel salen con el
    código en lugar del nombre. Si el navegador no puede generar `.xlsx`, exporta un `.csv`
    equivalente que también abre Excel. Botón aparte para limpiar fotos antiguas.
 
@@ -180,26 +169,47 @@ python3 -m http.server 8000        # luego abre http://localhost:8000/
 # GitHub Pages: sube la carpeta y activa Pages.
 ```
 
-## Reconstruir (sólo para desarrollo)
-
-El HTML se ensambla desde piezas en `build/`:
+## Reconstruir (solo para desarrollo)
 
 ```bash
-cd build
-python3 assemble.py     # genera ../cuadro-mando-fisio-dase.html y las plantillas
-node review.js          # ejecuta la batería de verificación contra el spec (jsdom)
+python3 build/assemble.py   # genera el HTML, data.json y las plantillas
+node build/review.js        # 108 comprobaciones (necesita npm install)
 ```
 
-- `build/data_source.py` — datos reales (fuente única) y generación de plantillas/JSON.
-- `build/styles.css`, `build/app.js`, `build/index.src.html` — estilos, lógica y plantilla HTML.
-- `build/review.js` — comprobaciones automáticas (jsdom): requisitos, casos límite, temas,
-  plantillas de presentación, medidores y lectura de PDF.
-- `vendor/` — librerías embebidas: SheetJS (Excel) y pdf.js + worker (PDF), todo offline.
+- `build/data_source.py`: datos de la línea base, metas y umbrales. Es la única fuente.
+- `build/index.src.html`, `build/styles.css`, `build/app/*.js`: página, estilos y lógica. Los `.js` se
+  concatenan por orden de nombre dentro de una sola función.
+- `build/pruebas/requisitos.js` (spec) y `build/pruebas/regresion.js` (un caso por fallo corregido).
+- `vendor/`: SheetJS y pdf.js embebidos.
 
 ## Regla del semáforo
 
-- **Verde:** cumple la meta. **Ámbar:** cerca de la meta. **Rojo:** lejos / en el punto de partida.
-- Respeta la dirección de cada indicador (`menor_mejor` p. ej. demoras; `mayor_mejor` p. ej. % al alta).
-- Indicadores cualitativos (sin meta numérica) usan el estado manual de la plantilla (`EstadoManual`).
+Los umbrales son los de las **fichas de indicador del proyecto técnico** y viajan en la plantilla, columnas
+`UmbralVerde` y `UmbralAmbar`:
 
-Umbrales configurables en `build/app.js` (`TOL_MAYOR`, `TOL_MENOR`). Ver Asunción A1 del spec.
+| Indicador | En objetivo | En vigilancia | En alerta |
+|---|---|---|---|
+| P1-01 Demora de valoración | ≤ 35 días | hasta 45 | > 45 |
+| P1-02 Demora de tratamiento | ≤ 7 días | hasta 10 | > 10 |
+| P1-04 Actividad grupal | ≥ 50 % | 1-49 % | 0 % |
+| P2-01 Objetivos al alta | ≥ 85 % | 80-85 % | < 80 % |
+| P2-02 Mejora del dolor | ≥ 94 % | 90-94 % | < 90 % |
+| P2-03 Cartera | ≥ 85 % | 74,5-85 % | < 74,5 % |
+| P2-04 Población atendida | ≥ 2,8 % | 2-2,8 % | < 2 % |
+| P3-02 Triaje | ≥ 95 % | 80-95 % | < 80 % |
+| P4-01 Formación | ≥ 80 % | 60-80 % | < 60 % |
+| P4-02 Circuitos | 19 unidades | 1-18 | 0 |
+
+- Las mismas metas y umbrales se aplican al CMI y a cada unidad. Cambiarlas en la plantilla cambia todas las vistas.
+- `EstadoManual` solo se usa donde no hay cálculo posible (P1-03 y P3-01).
+- La presión asistencial no tiene umbral por unidad en su ficha, que pide equilibrio de cargas: es verde a menos
+  del 5 % de la media de las unidades y roja a más del 15 %, por arriba o por abajo. Ese 5 % y ese 15 % son
+  criterio del cuadro de mando, no del proyecto.
+- La actividad del PDF viene en totales acumulados. Se muestra por fisioterapeuta y, en sesiones y valoraciones,
+  por mes, para poder comparar centros y periodos.
+- Un indicador añadido sin umbrales usa un margen sobre su meta: 10 % si mayor es mejor, 30 % si menor es mejor.
+
+## Seguridad
+
+Todo lo que viene de un fichero se escapa antes de mostrarse, la página lleva una política de contenido que
+bloquea cualquier conexión saliente y pdf.js se abre sin evaluación de código (CVE-2024-4367).
