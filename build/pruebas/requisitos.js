@@ -107,4 +107,23 @@ async function informePDF({ chk }) {
   chk(p.Unidad === "Perales de Tajuña" && p.PendientesVI === 110 && p.SesionesIndiv === 1209 && p.ConsultasVI === 183, "PDF: lectura de cifras");
 }
 
-module.exports = [contenido, interaccion, periodos, limites, informePDF];
+/** Cada indicador lleva su tipo de Donabedian sin perder la perspectiva del CMI. */
+async function donabedian({ chk }) {
+  const w = await abrir(), d = w.document;
+  const esperado = { "P1-01": "Proceso", "P1-02": "Proceso", "P1-03": "Proceso", "P1-04": "Proceso", "P2-01": "Resultado", "P2-02": "Resultado",
+    "P2-03": "Proceso", "P2-04": "Proceso", "P3-01": "Resultado", "P3-02": "Proceso", "P4-01": "Estructura", "P4-02": "Estructura" };
+  const perspectivas = { P1: "Procesos y accesibilidad", P2: "Resultados clínicos y cobertura", P3: "Ciudadanía y espera percibida", P4: "Personas y aprendizaje" };
+  for (const v of ["tarjetas", "barras", "medidores", "okr"]) {
+    elegir(w, "disenoSel", v);
+    const mal = Object.keys(esperado).filter(c => (d.querySelector('#cmiBox [data-kr="' + c + '"] .tipo') || {}).textContent !== esperado[c]);
+    chk(!mal.length, "Donabedian: en la vista " + v + " falta o falla la etiqueta de " + mal.join(", "));
+  }
+  Object.keys(esperado).forEach(c => {
+    clic(w, d.querySelector('[data-ficha="' + c + '"]'));
+    chk(d.querySelector("#fichaTipo .tipo") && d.querySelector("#fichaTipo .tipo").textContent === esperado[c], "Donabedian: la ficha de " + c + " debe decir " + esperado[c]);
+    chk(texto(w, "fichaTipo").length > esperado[c].length + 20, "Donabedian: la ficha de " + c + " debe razonar la clasificación");
+    chk(texto(w, "fichaPersp") === perspectivas[c.slice(0, 2)], "CMI: la ficha de " + c + " debe conservar la perspectiva del proyecto, dice " + texto(w, "fichaPersp"));
+  });
+}
+
+module.exports = [contenido, interaccion, periodos, limites, informePDF, donabedian];

@@ -173,7 +173,7 @@ python3 -m http.server 8000        # luego abre http://localhost:8000/
 
 ```bash
 python3 build/assemble.py   # genera el HTML, data.json y las plantillas
-node build/review.js        # 108 comprobaciones (necesita npm install)
+node build/review.js        # 148 comprobaciones (necesita npm install)
 ```
 
 - `build/data_source.py`: datos de la línea base, metas y umbrales. Es la única fuente.
@@ -208,6 +208,21 @@ Los umbrales son los de las **fichas de indicador del proyecto técnico** y viaj
 - La actividad del PDF viene en totales acumulados. Se muestra por fisioterapeuta y, en sesiones y valoraciones,
   por mes, para poder comparar centros y periodos.
 - Un indicador añadido sin umbrales usa un margen sobre su meta: 10 % si mayor es mejor, 30 % si menor es mejor.
+
+## Tipo de indicador (Donabedian)
+
+Cada indicador conserva su perspectiva del CMI y lleva además una etiqueta según el modelo de Donabedian
+(JAMA 1988;260(12):1743-8, doi:10.1001/jama.260.12.1743). Son dos ejes distintos: la perspectiva dice desde
+dónde se mira el servicio y el tipo, qué parte de la atención se mide. La ficha razona cada caso.
+
+| Tipo | Indicadores |
+|---|---|
+| Estructura | P4-01, P4-02 |
+| Proceso | P1-01, P1-02, P1-03, P1-04, P2-03, P2-04, P3-02 |
+| Resultado | P2-01, P2-02, P3-01 |
+
+La clasificación es propia del cuadro de mando. El proyecto técnico no cita este modelo: ordena las fichas con
+la lógica RADAR del modelo EFQM.
 
 ## Seguridad
 

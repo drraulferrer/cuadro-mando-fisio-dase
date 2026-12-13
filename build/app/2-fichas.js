@@ -1,7 +1,12 @@
 /* Fichas del CMI. Definición, fórmula, fuente, referencia y umbrales son los de las fichas de
-   indicador del proyecto técnico; las propuestas de mejora son propias del cuadro de mando. */
+   indicador del proyecto técnico; las propuestas de mejora son propias del cuadro de mando.
+   "tipo" clasifica cada indicador en estructura, proceso o resultado (Donabedian A. The quality of care.
+   How can it be assessed? JAMA. 1988;260(12):1743-8). Es una lectura añadida aquí: el proyecto técnico
+   ordena las fichas con la lógica RADAR del modelo EFQM. */
 const FICHAS = {
   "P1-01": {
+    tipo: "Proceso",
+    porque: "Mide cuándo llega la atención: los días entre la derivación y la primera valoración.",
     mide: "Tiempo medio, en días, desde la derivación hasta la primera consulta de valoración.",
     formula: "Σ días de espera de valoración inicial / nº de primeras valoraciones realizadas.",
     fuente: "eSOAP y Contrato Programa",
@@ -10,6 +15,8 @@ const FICHAS = {
     mejora: ["Optimizar las agendas y reservar huecos de primeras valoraciones", "Triaje previo para priorizar los casos urgentes", "Reasignar demanda hacia unidades con menor demora", "Revisar absentismo y citas duplicadas que bloquean huecos"],
   },
   "P1-02": {
+    tipo: "Proceso",
+    porque: "Mide cuándo empieza el tratamiento una vez hecha la valoración.",
     mide: "Tiempo medio, en días, desde la valoración inicial hasta el inicio del tratamiento.",
     formula: "Σ días hasta la primera sesión de tratamiento / nº de tratamientos iniciados.",
     fuente: "eSOAP y Contrato Programa",
@@ -18,6 +25,8 @@ const FICHAS = {
     mejora: ["Reservar huecos de inicio próximos a la valoración", "Protocolos de inicio precoz en patología frecuente", "Sesiones grupales para descargar la agenda individual", "Controlar la lista de espera de tratamiento por unidad"],
   },
   "P1-03": {
+    tipo: "Proceso",
+    porque: "Cuenta los actos que se realizan por jornada, no los profesionales disponibles.",
     mide: "Carga de actividad por jornada y frecuentación de la población asignada, como medida de equilibrio de cargas entre unidades.",
     formula: "Actos asistenciales por jornada de fisioterapeuta; frecuentación = actos / población asignada.",
     fuente: "eSOAP y Contrato Programa",
@@ -26,6 +35,8 @@ const FICHAS = {
     mejora: ["Estandarizar el número de sesiones por proceso (alta por objetivos)", "Reequilibrar plantilla y derivación entre unidades", "Promover el alta proactiva al cumplir objetivos", "Evitar la frecuentación clínicamente innecesaria"],
   },
   "P1-04": {
+    tipo: "Proceso",
+    porque: "Cuenta las unidades que hacen y registran educación grupal.",
     mide: "Proporción de unidades que registran actividad grupal de educación para la salud.",
     formula: "Nº de unidades con actividad grupal registrada / 19 unidades × 100.",
     fuente: "eSOAP y agenda (acto EpS)",
@@ -34,6 +45,8 @@ const FICHAS = {
     mejora: ["Implantar al menos un grupo de EpS por unidad", "Formar a los profesionales en metodología grupal", "Agendar sesiones grupales periódicas", "Registrar sistemáticamente la actividad realizada"],
   },
   "P2-01": {
+    tipo: "Resultado",
+    porque: "Mide lo que el paciente ha conseguido al terminar el proceso.",
     mide: "Proporción de procesos que alcanzan los objetivos terapéuticos fijados al alta.",
     formula: "Nº de procesos con objetivos conseguidos / nº de altas × 100.",
     fuente: "eSOAP y Contrato Programa",
@@ -42,6 +55,8 @@ const FICHAS = {
     mejora: ["Fijar objetivos SMART y funcionales al inicio del tratamiento", "Reevaluación intermedia para ajustar el plan", "Homogeneizar los criterios de alta entre profesionales", "Formación en establecimiento de objetivos"],
   },
   "P2-02": {
+    tipo: "Resultado",
+    porque: "Mide el cambio en el dolor del paciente entre el inicio y el alta.",
     mide: "Proporción de procesos con reducción clínicamente relevante del dolor al alta.",
     formula: "Nº de procesos con reducción del dolor / nº de altas × 100.",
     fuente: "eSOAP y Contrato Programa",
@@ -50,6 +65,8 @@ const FICHAS = {
     mejora: ["Medir el dolor de forma sistemática al inicio y al alta", "Planes de tratamiento basados en la evidencia", "Educación en dolor y autocuidados", "Seguimiento específico de los pacientes que no responden"],
   },
   "P2-03": {
+    tipo: "Proceso",
+    porque: "Comprueba si la atención prestada cumple los criterios de buena atención.",
     mide: "Grado de cumplimiento de los criterios de buena atención de la Cartera de Servicios Estandarizados por unidad.",
     formula: "Criterios de cartera cumplidos / criterios evaluados, por CBA y unidad × 100.",
     fuente: "Cartera de Servicios Estandarizados de AP (2025)",
@@ -58,6 +75,8 @@ const FICHAS = {
     mejora: ["Dotar de recursos y formación las técnicas ausentes", "Homogeneizar la cartera entre unidades", "Plan de implantación priorizado por impacto", "Revisión periódica del cumplimiento por unidad"],
   },
   "P2-04": {
+    tipo: "Proceso",
+    porque: "Mide cuánta población utiliza el servicio, no su efecto sobre la salud.",
     mide: "Proporción de la población asignada que recibe atención de fisioterapia en el año.",
     formula: "Nº de personas atendidas / población asignada × 100.",
     fuente: "eSOAP y Contrato Programa",
@@ -66,6 +85,8 @@ const FICHAS = {
     mejora: ["Mejorar la accesibilidad reduciendo las demoras", "Asegurar la derivación adecuada de patología subsidiaria", "Captación activa en procesos prevalentes", "Reducir barreras de acceso al servicio"],
   },
   "P3-01": {
+    tipo: "Resultado",
+    porque: "La satisfacción del paciente forma parte de los resultados de la atención.",
     mide: "Satisfacción de la persona y brecha entre expectativa y realidad durante la espera.",
     formula: "Media de satisfacción (escala 0–10) en encuesta breve a personas en lista de espera.",
     fuente: "Encuesta breve durante la espera",
@@ -74,6 +95,8 @@ const FICHAS = {
     mejora: ["Implantar la encuesta de satisfacción en espera", "Información proactiva al paciente sobre su proceso", "Triaje con recomendaciones y autocuidados durante la espera", "Acortar los tiempos de espera percibidos"],
   },
   "P3-02": {
+    tipo: "Proceso",
+    porque: "Mide si el triaje se hace, y si se hace en los primeros 15 días.",
     mide: "Proporción de derivaciones con una teleconsulta de triaje en los primeros 15 días.",
     formula: "Nº de derivaciones con triaje en ≤ 15 días / nº de derivaciones × 100.",
     fuente: "Agenda (acto TEL) y HCE",
@@ -82,6 +105,8 @@ const FICHAS = {
     mejora: ["Establecer un circuito de triaje sistemático", "Agenda dedicada al triaje de derivaciones", "Criterios de priorización claros y compartidos", "Formación del equipo en cribado"],
   },
   "P4-01": {
+    tipo: "Estructura",
+    porque: "Describe la cualificación de los profesionales, un recurso previo a la atención.",
     mide: "Proporción de fisioterapeutas formados en las líneas estratégicas de la organización.",
     formula: "Nº de fisioterapeutas formados en líneas estratégicas / 45 × 100.",
     fuente: "eSOAP y plan de formación",
@@ -90,6 +115,8 @@ const FICHAS = {
     mejora: ["Plan de formación anual alineado con las líneas estratégicas", "Sesiones de formación interna entre unidades", "Facilitar el acceso a cursos acreditados", "Vincular la formación a los objetivos del equipo"],
   },
   "P4-02": {
+    tipo: "Estructura",
+    porque: "Describe cómo está organizada la derivación antes de que llegue el paciente.",
     mide: "Implantación de circuitos de derivación normalizados con medicina de familia, pediatría y enfermería, y adecuación de las derivaciones recibidas.",
     formula: "Nº de unidades con circuito normalizado implantado / 19 × 100; % de derivaciones adecuadas.",
     fuente: "Registro de coordinación y actas de reunión",

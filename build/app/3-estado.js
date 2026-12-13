@@ -95,9 +95,12 @@ function metaCorta(reg) {
   return meta === null ? reg.Meta || "—" : signo(reg.Direccion) + fmtRef(meta) + (reg.Unidad ? " " + reg.Unidad : "");
 }
 
+const etiquetaTipo = f => '<span class="tipo">' + f.tipo + "</span>";
+
+/** Tipo de indicador según Donabedian y botón que abre su ficha. */
 function infoBtn(reg) {
   return FICHAS[reg.Codigo]
-    ? '<button class="info-btn no-print" type="button" data-ficha="' + esc(reg.Codigo) + '" aria-label="Ficha de ' + esc(reg.Codigo) + " " + esc(reg.Indicador) + '">ⓘ</button>'
+    ? ' <span class="tipo-ficha">' + etiquetaTipo(FICHAS[reg.Codigo]) + '<button class="info-btn no-print" type="button" data-ficha="' + esc(reg.Codigo) + '" aria-label="Ficha de ' + esc(reg.Codigo) + " " + esc(reg.Indicador) + '">ⓘ</button></span>'
     : "";
 }
 

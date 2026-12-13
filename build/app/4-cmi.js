@@ -124,6 +124,8 @@ function abrirFicha(cod) {
   const v = numES(reg.Valor), u = umbralesTexto(reg, f);
   el("fichaTit").textContent = cod + " " + reg.Indicador;
   el("fichaEstado").innerHTML = pill(estadoCMI(reg)) + "<span>Actual <strong>" + (v === null ? "sin medir" : esc(conUnidad(v, reg.Unidad))) + "</strong></span><span>Meta <strong>" + esc(reg.Meta || metaCorta(reg)) + "</strong></span>";
+  el("fichaPersp").textContent = (estado.data.objetivos || {})[reg.Objetivo] || reg.Objetivo;
+  el("fichaTipo").innerHTML = etiquetaTipo(f) + " " + esc(f.porque);
   el("fichaMide").textContent = f.mide;
   el("fichaFormula").textContent = f.formula;
   el("fichaFuente").textContent = f.fuente;

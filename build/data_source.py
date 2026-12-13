@@ -71,11 +71,12 @@ OKR_UNIDADES = [
     ("Dic-2025", "Ensanche de Vallecas", "16014210", "Mejorar el cumplimiento de cartera", "Cumplimiento de cartera (506/414)", 48.10, 74.5, "mayor_mejor", "alta"),
 ]
 
+# Las cuatro perspectivas del CMI, con los nombres del capítulo 9 del proyecto técnico
 OBJETIVOS = {
-    "P1": "Accesibilidad y presión asistencial",
-    "P2": "Efectividad clínica y cartera",
-    "P3": "Experiencia del paciente y triaje",
-    "P4": "Formación y coordinación",
+    "P1": "Procesos y accesibilidad",
+    "P2": "Resultados clínicos y cobertura",
+    "P3": "Ciudadanía y espera percibida",
+    "P4": "Personas y aprendizaje",
 }
 
 # Columnas por unidad. La meta y los umbrales NO se repiten aquí: se toman del indicador del CMI
